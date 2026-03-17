@@ -1,0 +1,45 @@
+{
+  "name": "quickwoo-desktop",
+  "version": "0.1.0",
+  "description": "Desktop WooCommerce operations client",
+  "main": "dist-electron/main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"tsc -w -p tsconfig.electron.json\" \"vite\" \"wait-on dist-electron/main/main.js dist-electron/preload/preload.js tcp:5173 && electron .\"",
+    "build": "tsc -p tsconfig.electron.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.electron.json",
+    "validate:actions": "node scripts/validate-module-actions.mjs",
+    "validate:workflows": "node scripts/validate-module-workflows.mjs",
+    "validate:all": "npm run validate:actions && npm run validate:workflows",
+    "test:smoke:bridge": "node scripts/test-bridge-contract.mjs",
+    "test:smoke:security": "node scripts/test-connector-security-contract.mjs",
+    "test:smoke": "npm run test:smoke:bridge && npm run test:smoke:security",
+    "connector:zip": "cd wordpress-plugin && rm -f quick-connector.zip && zip -r quick-connector.zip quick-connector"
+  },
+  "keywords": [
+    "woocommerce",
+    "electron",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^37.4.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sql.js": "^1.13.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.1.11",
+    "@types/react-dom": "^19.1.7",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3",
+    "wait-on": "^8.0.5"
+  }
+}
