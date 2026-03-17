@@ -1,0 +1,36 @@
+.qvar-wrap .qvar-toolbar { margin: 18px 0; }
+.qvar-wrap .qvar-blocks { display: grid; gap: 16px; }
+.qvar-wrap .qvar-block {
+  background: #fff;
+  border: 1px solid #dbe3f2;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+}
+.qvar-wrap .qvar-block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.qvar-wrap .qvar-grid { display: grid; gap: 12px; }
+.qvar-wrap .qvar-grid--2 { grid-template-columns: 1fr 1fr; }
+.qvar-wrap .qvar-field { margin-bottom: 14px; }
+.qvar-wrap .qvar-field > label,
+.qvar-wrap .qvar-field > strong { display: block; margin-bottom: 6px; }
+.qvar-wrap .qvar-field input,
+.qvar-wrap .qvar-field select { width: 100%; max-width: 100%; }
+.qvar-wrap .qvar-attributes { display: grid; gap: 8px; margin-bottom: 8px; }
+.qvar-wrap .qvar-attr-row { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.qvar-wrap .qvar-combos-wrap { margin-top: 10px; }
+.qvar-wrap .qvar-combos-wrap .qvar-combos { width: 100%; min-width: 720px; }
+.qvar-wrap .qvar-combos-wrap td,
+.qvar-wrap .qvar-combos-wrap th { white-space: nowrap; }
+.qvar-wrap .qvar-combos-wrap input { min-height: 36px; }
+
+@media (max-width: 900px) {
+  .qvar-wrap .qvar-grid--2 { grid-template-columns: 1fr; }
+  .qvar-wrap .qvar-attr-row { grid-template-columns: 1fr; }
+  .qvar-wrap .qvar-combos-wrap { overflow-x: auto; }
+  .qvar-wrap .qvar-combos-wrap input { min-height: 44px; }
+}

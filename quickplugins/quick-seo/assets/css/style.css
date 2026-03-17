@@ -1,0 +1,162 @@
+:root {
+  --quick-bg-main: #d7ecff;
+  --quick-bg-card: #ffffff;
+  --quick-bg-inner: #ffffff;
+  --quick-border: #000000;
+  --quick-inner-border: #000000;
+  --quick-text: #000000;
+  --quick-heading-navy: #112b57;
+  --quick-subheading-green: #1f5b2a;
+  --quick-blue: #1f6ef5;
+  --quick-green: #1f9d55;
+  --quick-link-grass: #4c9a2a;
+  --quick-link-visited-darkblue: #1f3f78;
+  --quick-row-a: #e5e7eb;
+  --quick-row-b: #cfd4db;
+}
+
+body.toplevel_page_quick-seo #wpcontent,
+body[class*="quick-seo"] #wpcontent,
+body[class*="quick-seo"] #wpbody,
+body[class*="quick-seo"] #wpbody-content {
+  background-color: var(--quick-bg-main) !important;
+}
+
+body[class*="quick-seo"] .wrap,
+body[class*="quick-seo"] .quick-admin,
+body[class*="quick-seo"] .quick-wrapper {
+  background-color: var(--quick-bg-main);
+  color: var(--quick-text);
+}
+
+body[class*="quick-seo"] .wrap > h1,
+body[class*="quick-seo"] .wrap > p {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+body[class*="quick-seo"] h1 {
+  color: var(--quick-heading-navy);
+}
+
+body[class*="quick-seo"] h2,
+body[class*="quick-seo"] h3,
+body[class*="quick-seo"] h4 {
+  color: var(--quick-subheading-green);
+}
+
+body[class*="quick-seo"] .postbox,
+body[class*="quick-seo"] .inside,
+body[class*="quick-seo"] .form-table,
+body[class*="quick-seo"] .widefat {
+  border-color: var(--quick-border);
+}
+
+body[class*="quick-seo"] .inside,
+body[class*="quick-seo"] .form-table {
+  background-color: var(--quick-bg-inner);
+}
+
+body[class*="quick-seo"] .quick-seo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 12px;
+}
+
+body[class*="quick-seo"] .quick-seo-card,
+body[class*="quick-seo"] .quick-seo-table form,
+body[class*="quick-seo"] .quick-seo-table > table,
+body[class*="quick-seo"] .quick-seo-table .wp-list-table,
+body[class*="quick-seo"] .wrap #quick-seo-canonical-settings,
+body[class*="quick-seo"] .wrap #quick-seo-canonical-settings .form-table,
+body[class*="quick-seo"] .wrap #quick-seo-robots,
+body[class*="quick-seo"] .wrap #schema-json,
+body[class*="quick-seo"] .wrap #quick-seo-sitemap-status,
+body[class*="quick-seo"] .wrap #quick-seo-redirect-results,
+body[class*="quick-seo"] .wrap .widefat.striped,
+body[class*="quick-seo"] .wrap .form-table {
+  background: #ffffff;
+  border: 1px solid #000000 !important;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+body[class*="quick-seo"] .quick-seo-card h3 {
+  margin-top: 0;
+  color: var(--quick-heading-navy);
+}
+
+body[class*="quick-seo"] .quick-seo-card ul {
+  margin: 10px 0 14px 20px;
+}
+
+body[class*="quick-seo"] .widefat,
+body[class*="quick-seo"] .wp-list-table {
+  background-color: var(--quick-bg-card);
+}
+
+body[class*="quick-seo"] .quick-seo-table {
+  overflow-x: auto;
+}
+
+body[class*="quick-seo"] .quick-seo-table form {
+  overflow-x: auto;
+}
+
+body[class*="quick-seo"] .quick-seo-table .wp-list-table {
+  table-layout: auto !important;
+}
+
+body[class*="quick-seo"] .widefat td,
+body[class*="quick-seo"] .widefat th,
+body[class*="quick-seo"] .wp-list-table td,
+body[class*="quick-seo"] .wp-list-table th {
+  color: #000000;
+  border-color: var(--quick-border);
+}
+
+body[class*="quick-seo"] .widefat tbody tr:nth-child(odd),
+body[class*="quick-seo"] .wp-list-table tbody tr:nth-child(odd) {
+  background-color: var(--quick-row-a);
+}
+
+body[class*="quick-seo"] .widefat tbody tr:nth-child(even),
+body[class*="quick-seo"] .wp-list-table tbody tr:nth-child(even) {
+  background-color: var(--quick-row-b);
+}
+
+body[class*="quick-seo"] a {
+  color: var(--quick-link-grass);
+}
+
+body[class*="quick-seo"] a:visited {
+  color: var(--quick-link-visited-darkblue);
+}
+
+body[class*="quick-seo"] .button-primary {
+  background-color: var(--quick-blue);
+  border-color: var(--quick-blue);
+  color: #ffffff !important;
+  text-shadow: none;
+}
+
+body[class*="quick-seo"] .button.save,
+body[class*="quick-seo"] .button.apply {
+  background-color: var(--quick-green);
+  border-color: var(--quick-green);
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  body[class*="quick-seo"] .quick-seo-table .wp-list-table {
+    min-width: 1400px;
+    width: max-content;
+  }
+
+  body[class*="quick-seo"] .quick-seo-table .wp-list-table input[type="text"],
+  body[class*="quick-seo"] .quick-seo-table .wp-list-table select {
+    min-width: 140px;
+  }
+}

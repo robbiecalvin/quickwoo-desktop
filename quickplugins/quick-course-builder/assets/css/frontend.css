@@ -1,0 +1,174 @@
+.qcb-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.qcb-layout-content {
+  background: #ffffff;
+  border: 1px solid #d6deea;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.qcb-course section,
+.qcb-course .qcb-course-hero {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid #d9e3f0;
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.qcb-course-title {
+  margin: 0 0 10px;
+  color: #0d2f65;
+  font-size: 2rem;
+}
+
+.qcb-progress-wrap {
+  margin: 16px 0;
+}
+
+.qcb-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.qcb-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2ebf8;
+  overflow: hidden;
+}
+
+.qcb-progress-track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1c67ff, #53a6ff);
+}
+
+.qcb-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.qcb-module-card {
+  background: #fff;
+  border: 1px solid #d3deef;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.qcb-module-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #0e3166;
+}
+
+.qcb-module-heading {
+  margin: 14px 0 8px;
+  color: #123f78;
+}
+
+.qcb-module-divider {
+  border: 0;
+  border-top: 1px solid #dbe5f4;
+  margin: 12px 0;
+}
+
+.qcb-module-paragraph,
+.qcb-module-list {
+  color: #243447;
+}
+
+.qcb-exercise-callout {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cde1c2;
+  background: #f1faf0;
+}
+
+.qcb-module-complete-form {
+  margin-top: 12px;
+}
+
+.qcb-test-question {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #c5d4ea;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.qcb-test-question legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.qcb-test-question label {
+  display: block;
+  margin: 7px 0;
+}
+
+.qcb-status-pill {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #c3d1e6;
+  background: #fff;
+  font-size: 12px;
+}
+
+.qcb-status-pill.is-pass {
+  border-color: #89c995;
+  background: #edf9f0;
+}
+
+.qcb-status-pill.is-fail {
+  border-color: #d5b2b2;
+  background: #fff2f2;
+}
+
+.qcb-cert-feedback {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.qcb-cert-feedback.is-success {
+  border-color: #9fd8aa;
+  background: #eefaf0;
+}
+
+.qcb-cert-feedback.is-error {
+  border-color: #e6b1b1;
+  background: #fff2f2;
+}
+
+.qcb-issued-date {
+  margin-left: 10px;
+  opacity: 0.8;
+}
+
+.qcb-input {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (max-width: 980px) {
+  .qcb-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .qcb-module-grid {
+    grid-template-columns: 1fr;
+  }
+}

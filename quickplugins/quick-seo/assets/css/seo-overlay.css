@@ -1,0 +1,104 @@
+:root {
+  --quick-bg-card: #e5e7eb;
+  --quick-bg-inner: #d9dde2;
+  --quick-border: #6b7280;
+  --quick-inner-border: #364152;
+  --quick-text: #000000;
+  --quick-heading-navy: #112b57;
+  --quick-subheading-green: #1f5b2a;
+  --quick-blue: #1f6ef5;
+  --quick-green: #1f9d55;
+  --quick-row-a: #e5e7eb;
+  --quick-row-b: #cfd4db;
+}
+
+#quick-seo-overlay,
+.quick-seo-overlay,
+.qseo-overlay,
+.quick-overlay {
+  color: var(--quick-text);
+}
+
+#quick-seo-overlay .overlay-panel,
+.quick-seo-overlay .overlay-panel,
+.qseo-overlay .panel,
+.quick-overlay .panel,
+.quick-overlay .modal-content {
+  background-color: var(--quick-bg-card);
+  border-color: var(--quick-border);
+}
+
+#quick-seo-overlay .overlay-inner,
+.quick-seo-overlay .overlay-inner,
+.qseo-overlay .inner,
+.quick-overlay .inner {
+  background-color: var(--quick-bg-inner);
+  border-color: var(--quick-inner-border);
+}
+
+#quick-seo-overlay h1,
+#quick-seo-overlay h2,
+#quick-seo-overlay h3,
+.quick-seo-overlay h1,
+.quick-seo-overlay h2,
+.quick-seo-overlay h3,
+.qseo-overlay h1,
+.qseo-overlay h2,
+.qseo-overlay h3 {
+  color: var(--quick-heading-navy);
+}
+
+#quick-seo-overlay h4,
+#quick-seo-overlay h5,
+.quick-seo-overlay h4,
+.quick-seo-overlay h5,
+.qseo-overlay h4,
+.qseo-overlay h5 {
+  color: var(--quick-subheading-green);
+}
+
+#quick-seo-overlay .button-primary,
+.quick-seo-overlay .button-primary,
+.qseo-overlay .button-primary,
+.quick-overlay .button-primary {
+  background-color: var(--quick-blue);
+  border-color: var(--quick-blue);
+  color: #ffffff;
+}
+
+#quick-seo-overlay .button-success,
+.quick-seo-overlay .button-success,
+.qseo-overlay .button-success,
+.quick-overlay .button-success {
+  background-color: var(--quick-green);
+  border-color: var(--quick-green);
+  color: #ffffff;
+}
+
+#quick-seo-overlay table,
+.quick-seo-overlay table,
+.qseo-overlay table {
+  border-color: var(--quick-border);
+}
+
+#quick-seo-overlay table tbody tr:nth-child(odd),
+.quick-seo-overlay table tbody tr:nth-child(odd),
+.qseo-overlay table tbody tr:nth-child(odd) {
+  background-color: var(--quick-row-a);
+}
+
+#quick-seo-overlay table tbody tr:nth-child(even),
+.quick-seo-overlay table tbody tr:nth-child(even),
+.qseo-overlay table tbody tr:nth-child(even) {
+  background-color: var(--quick-row-b);
+}
+
+#quick-seo-overlay td,
+#quick-seo-overlay th,
+.quick-seo-overlay td,
+.quick-seo-overlay th,
+.qseo-overlay td,
+.qseo-overlay th {
+  color: #000000;
+  border-color: var(--quick-border);
+}

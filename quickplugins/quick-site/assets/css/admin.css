@@ -1,0 +1,27 @@
+.quick-site-wrap .qs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.quick-site-wrap .qs-card {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.quick-site-wrap .qs-card h2,
+.quick-site-wrap .qs-card h3 {
+  margin-top: 0;
+}
+
+.quick-site-wrap .qs-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.quick-site-wrap form {
+  margin: 10px 0;
+}
