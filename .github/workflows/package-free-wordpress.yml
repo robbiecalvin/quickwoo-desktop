@@ -1,0 +1,109 @@
+name: Build free promotional WordPress plugins
+
+on:
+  push:
+    paths:
+      - '.github/workflows/package-free-wordpress.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out reviewed plugin source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d8514efa7d9049656bb86f7de330af607c80ac9d
+          persist-credentials: false
+      - name: Apply reversible promotional gates, validate, and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          php --version
+          node --version
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, re, subprocess, zipfile
+          SOURCE_COMMIT="d8514efa7d9049656bb86f7de330af607c80ac9d"
+          PATCHES=[{'path': 'quickplugins/quick-accountant/quick-accountant.php', 'function': 'qacc_is_premium_active', 'source_sha256': '460780c5dbd499ef0b7863ea2022e260d7a8a84e933adbed47075736a85fc0d6', 'old': "function qacc_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-accountant' ) );\n    }\n\n    return false;\n}", 'new': "function qacc_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-accountant' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-add/quick-add.php', 'function': 'qadd_is_premium_active', 'source_sha256': 'c643389122588e723e2af6795b13b174e6f0822905236ef68aed58cca461be9e', 'old': "function qadd_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-add' ) );\n    }\n\n    return false;\n}", 'new': "function qadd_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-add' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-audit/quick-audit.php', 'function': 'qaud_is_premium_active', 'source_sha256': '95356232ab92ba164fe72c88a9c3f8f930d567d0b0d6146e688aa1dd4b1ca0f0', 'old': "function qaud_is_premium_active(): bool {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-audit' ) );\n    }\n\n    return false;\n}", 'new': "function qaud_is_premium_active(): bool {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-audit' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-code/includes/license.php', 'function': 'qw_pro_is_license_valid', 'source_sha256': 'c8dc5542b6ac0f8a2a535bdbfcc6843202953e6a94dadf040395a109048d34f0', 'old': "function qw_pro_is_license_valid( $products = array() ) {\n        $products = (array) $products;\n        if ( empty( $products ) ) {\n            return false;\n        }\n\n        if ( function_exists( 'qwoo_has_active_license' ) ) {\n            return (bool) qwoo_has_active_license( $products );\n        }\n\n        return false;\n    }", 'new': "function qw_pro_is_license_valid( $products = array() ) {\n        // Promotional access is scoped to this owner-authored plugin only.\n        if ( ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) && ! empty( $products ) && empty( array_diff( (array) $products, array( 'quick-code' ) ) ) ) {\n            return true;\n        }\n\n        $products = (array) $products;\n        if ( empty( $products ) ) {\n            return false;\n        }\n\n        if ( function_exists( 'qwoo_has_active_license' ) ) {\n            return (bool) qwoo_has_active_license( $products );\n        }\n\n        return false;\n    }"}, {'path': 'quickplugins/quick-course-builder/quick-course-builder.php', 'function': 'qcou_is_premium_active', 'source_sha256': '8a1d907fd09324b7d216ac6f3a00a7ceecfb9b30ff1776bdf4f478ce37731a4e', 'old': "function qcou_is_premium_active() {\n  if (function_exists('qwoo_has_active_license')) {\n    return (bool) qwoo_has_active_license(array('quick-course-builder'));\n  }\n\n  return false;\n}", 'new': "function qcou_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n  if (function_exists('qwoo_has_active_license')) {\n    return (bool) qwoo_has_active_license(array('quick-course-builder'));\n  }\n\n  return false;\n}"}, {'path': 'quickplugins/quick-edit/quick-edit.php', 'function': 'qedt_is_premium_active', 'source_sha256': 'ae2f1f3309158cea64a33a527dfddeb91c6adf0c387b0314f4b2a6fea2f9f203', 'old': "function qedt_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-edit' ) );\n    }\n\n    return false;\n}", 'new': "function qedt_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-edit' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-forms/includes/helpers.php', 'function': 'qfrm_is_premium_active', 'source_sha256': '9a5d0d8ce0af29f41f8f7c2ee2023405d8e9d3ef1e4deb988eea76a64d05facb', 'old': "function qfrm_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-forms' ) );\n    }\n\n    return false;\n}", 'new': "function qfrm_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-forms' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-images/quick-images.php', 'function': 'qimg_is_premium', 'source_sha256': '1fc1d1253702970df3f02ec68149246e68c2c6e14656d558eb81ddc530003f9a', 'old': "function qimg_is_premium(): bool {\n    return (bool) apply_filters( 'quick_images_is_premium', false );\n}", 'new': "function qimg_is_premium(): bool {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    return (bool) apply_filters( 'quick_images_is_premium', false );\n}"}, {'path': 'quickplugins/quick-importer/includes/helpers.php', 'function': 'qiim_is_premium', 'source_sha256': 'a36082a36357e2538ff0e438c7da2bd1d128296c05910ef2e3a3c2f91949ae40', 'old': "function qiim_is_premium() {\n    return (bool) apply_filters( 'quick_importer_is_premium', false );\n}", 'new': "function qiim_is_premium() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    return (bool) apply_filters( 'quick_importer_is_premium', false );\n}"}, {'path': 'quickplugins/quick-mail/includes/helpers.php', 'function': 'qmail_is_premium', 'source_sha256': 'c577784f4f56e1a7d8ceff5d36c0b63b898c7e51e2da9485919142c87ae3a32c', 'old': "function qmail_is_premium() {\n    return (bool) apply_filters( 'quick_mail_is_premium', defined( 'QMAIL_IS_PREMIUM' ) ? QMAIL_IS_PREMIUM : false );\n}", 'new': "function qmail_is_premium() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    return (bool) apply_filters( 'quick_mail_is_premium', defined( 'QMAIL_IS_PREMIUM' ) ? QMAIL_IS_PREMIUM : false );\n}"}, {'path': 'quickplugins/quick-points/includes/helpers.php', 'function': 'qpnt_is_premium', 'source_sha256': '2bcfd874dbf5d677766115c123814d8364e4535445427a10e511c3908c661072', 'old': "function qpnt_is_premium() {\n    return (bool) apply_filters( 'quick_points_is_premium', false );\n}", 'new': "function qpnt_is_premium() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    return (bool) apply_filters( 'quick_points_is_premium', false );\n}"}, {'path': 'quickplugins/quick-quotes/quick-quotes.php', 'function': 'qquo_is_premium_active', 'source_sha256': '70cd8dc45f75da0a743b36368362679bba47681eb2b1bd5c92a1a99b7145ff19', 'old': "function qquo_is_premium_active() {\n\tif ( function_exists( 'qwoo_has_active_license' ) ) {\n\t\treturn (bool) qwoo_has_active_license( array( 'quick-quotes' ) );\n\t}\n\n\treturn false;\n}", 'new': "function qquo_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n\tif ( function_exists( 'qwoo_has_active_license' ) ) {\n\t\treturn (bool) qwoo_has_active_license( array( 'quick-quotes' ) );\n\t}\n\n\treturn false;\n}"}, {'path': 'quickplugins/quick-schedule/quick-schedule.php', 'function': 'qsch_is_premium_active', 'source_sha256': '849689c1adcb49d0af552dfca0c8751b020f61415e848a26cfa006f63a7fff87', 'old': "function qsch_is_premium_active() {\n\tif ( function_exists( 'qwoo_has_active_license' ) ) {\n\t\treturn (bool) qwoo_has_active_license( array( 'quick-schedule' ) );\n\t}\n\n\treturn false;\n}", 'new': "function qsch_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n\tif ( function_exists( 'qwoo_has_active_license' ) ) {\n\t\treturn (bool) qwoo_has_active_license( array( 'quick-schedule' ) );\n\t}\n\n\treturn false;\n}"}, {'path': 'quickplugins/quick-seo/quick-seo.php', 'function': 'qseo_is_premium_active', 'source_sha256': '3f0708113bd13dcac117e3a429ac07fab6d68056326ef78e1bb7e8b5bd925d0b', 'old': "function qseo_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-seo' ) );\n    }\n\n    return false;\n}", 'new': "function qseo_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-seo' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-ship/includes/helpers.php', 'function': 'qship_is_premium', 'source_sha256': '29975f7d4c425c431853f1b855c265c74bad263797d9c1a0ccd2ff0423e0d307', 'old': "function qship_is_premium() {\n    return (bool) apply_filters( 'quick_ship_is_premium', false );\n}", 'new': "function qship_is_premium() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    return (bool) apply_filters( 'quick_ship_is_premium', false );\n}"}, {'path': 'quickplugins/quick-site/quick-site.php', 'function': 'qsit_is_premium_active', 'source_sha256': '701b31af744e7df4e81d98df93a79665d2d722becb239bac0ecd0caa09a5b469', 'old': "function qsit_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-site' ) );\n    }\n\n    return false;\n}", 'new': "function qsit_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-site' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-traffic/quick-traffic.php', 'function': 'qtrf_is_premium_active', 'source_sha256': '55ac86639a323f89877aa91ba3dec80f8adccb5452fb926cd5ae48eae8bf0b5a', 'old': "function qtrf_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-traffic' ) );\n    }\n\n    return false;\n}", 'new': "function qtrf_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-traffic' ) );\n    }\n\n    return false;\n}"}, {'path': 'quickplugins/quick-variations/quick-variations.php', 'function': 'qvar_is_premium_active', 'source_sha256': 'baffa1316ef866e73dbf2dac456fd40fb63c3cddea4555a398861ff3a7d02c33', 'old': "function qvar_is_premium_active() {\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-variations' ) );\n    }\n\n    return false;\n}", 'new': "function qvar_is_premium_active() {\n    // Owner-authorized free promotional edition. Set QW_DISABLE_FREE_PROMO to true to restore standard licensing.\n    if ( ! defined( 'QW_DISABLE_FREE_PROMO' ) || ! QW_DISABLE_FREE_PROMO ) {\n        return true;\n    }\n\n    if ( function_exists( 'qwoo_has_active_license' ) ) {\n        return (bool) qwoo_has_active_license( array( 'quick-variations' ) );\n    }\n\n    return false;\n}"}]
+          out=Path("plugin-downloads")
+          out.mkdir(exist_ok=False)
+          changed=[]
+          for patch in PATCHES:
+              path=Path(patch["path"])
+              original=path.read_bytes()
+              if hashlib.sha256(original).hexdigest()!=patch["source_sha256"]:
+                  raise SystemExit("Source changed unexpectedly: "+str(path))
+              text=original.decode("utf-8")
+              if text.count(patch["old"])!=1:
+                  raise SystemExit("Expected exact premium gate missing: "+str(path))
+              path.write_text(text.replace(patch["old"],patch["new"],1))
+              changed.append(patch["path"])
+              # Test the exact modified function in isolation, with normal licensing false.
+              for disable, expected in [(False,True),(True,False)]:
+                  test="define('QW_DISABLE_FREE_PROMO',"+("true" if disable else "false")+");"
+                  test+="function qwoo_has_active_license($products){return false;} function apply_filters($name,$value){return $value;}"
+                  test+=patch["new"]
+                  args="array('quick-code')" if patch["function"]=="qw_pro_is_license_valid" else ""
+                  test+="exit("+patch["function"]+"("+args+") === "+("true" if expected else "false")+" ? 0 : 1);"
+                  subprocess.run(["php","-r",test],check=True)
+          folders=sorted(p for p in Path("quickplugins").glob("quick-*") if p.is_dir())
+          folders.append(Path("wordpress-plugin/quick-connector"))
+          if len(folders)!=20:raise SystemExit("Unexpected plugin directory count")
+          secret=re.compile(rb"(?:[sr]k_(?:live|test)_[A-Za-z0-9]{12,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)")
+          notice="""QuickWoo free promotional edition
+
+          Distributed by the author, Robbie Calvin. Included Pro functionality is available
+          without a license key in this promotional build. Existing licensing screens may
+          remain for compatibility; they do not limit this build's promotional features.
+          WordPress permissions, nonces and authentication checks remain unchanged.
+          Services that require a third-party account or API still require your own setup.
+          The paid QuickWoo Desktop application is not included or unlocked.
+
+          To restore the original license checks on your installation, add the following
+          to wp-config.php before the WordPress bootstrap:
+          define( 'QW_DISABLE_FREE_PROMO', true );
+
+          Original source commit: d8514efa7d9049656bb86f7de330af607c80ac9d
+          Original source copyright and license notices are retained.
+          """
+          manifest=[]
+          for folder in folders:
+              main=folder/(folder.name+".php")
+              if not main.is_file() or b"Plugin Name:" not in main.read_bytes():
+                  raise SystemExit("Missing plugin header: "+str(main))
+              promo=any(p.startswith(str(folder)+"/") for p in changed)
+              if promo:(folder/"FREE-PROMOTION.txt").write_text(notice)
+              files=sorted(p for p in folder.rglob("*") if p.is_file())
+              for file in files:
+                  relative=file.relative_to(folder)
+                  if file.is_symlink() or any(part.startswith(".") or part in {"node_modules","vendor",".git"} for part in relative.parts):
+                      raise SystemExit("Unexpected private/build path: "+str(file))
+                  data=file.read_bytes()
+                  if secret.search(data):raise SystemExit("Possible embedded credential in "+str(file))
+                  if file.suffix==".php":subprocess.run(["php","-l",str(file)],check=True,stdout=subprocess.DEVNULL)
+                  elif file.suffix==".js":subprocess.run(["node","--check",str(file)],check=True)
+              target=out/(folder.name+".zip")
+              with zipfile.ZipFile(target,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+                  for file in files:
+                      entry=zipfile.ZipInfo(str(Path(folder.name)/file.relative_to(folder)),date_time=(2026,11,3,0,0,0))
+                      entry.compress_type=zipfile.ZIP_DEFLATED;entry.external_attr=0o100644<<16
+                      archive.writestr(entry,file.read_bytes(),compresslevel=9)
+              with zipfile.ZipFile(target) as archive:
+                  if archive.testzip() is not None:raise SystemExit("Corrupt ZIP")
+              manifest.append({"id":folder.name,"file":target.name,"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"bytes":target.stat().st_size,"files":len(files),"source_commit":SOURCE_COMMIT,"free_promotion":promo})
+          (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          (out/"promotion-patches.json").write_text(json.dumps(PATCHES,indent=2)+"\n")
+          print("Validated and packaged",len(manifest),"WordPress plugins;",len(PATCHES),"owner-authorized promotional gates. Desktop files excluded.")
+          PY
+      - name: Upload installable plugin ZIPs and checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quickwoo-free-wordpress-plugins
+          path: plugin-downloads/
+          if-no-files-found: error
+          retention-days: 7
