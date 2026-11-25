@@ -7,13 +7,13 @@ This README is intentionally exhaustive and documents the current implementation
 ## Documentation Map
 
 - Market-facing technical overview (product narrative):
-  - `/Users/robertmitchell/Desktop/Projects/QuickWooDesktop/docs/market-technical-overview.md`
+  - `docs/market-technical-overview.md`
 - Technical architecture + implementation spec (this file):
-  - `/Users/robertmitchell/Desktop/Projects/QuickWooDesktop/README.md`
+  - `README.md`
 - Build roadmap:
-  - `/Users/robertmitchell/Desktop/Projects/QuickWooDesktop/docs/roadmap.md`
+  - `docs/roadmap.md`
 - Capability expansion planning:
-  - `/Users/robertmitchell/Desktop/Projects/QuickWooDesktop/docs/full-capability-expansion-plan.md`
+  - `docs/full-capability-expansion-plan.md`
 
 ## 1. Product Summary
 
